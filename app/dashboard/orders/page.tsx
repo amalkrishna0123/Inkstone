@@ -408,25 +408,25 @@ export default function OrdersPage() {
     <div className="space-y-4 sm:space-y-5">
       {/* Toast Alert */}
       {toastMessage && (
-        <div className="fixed bottom-5 right-5 z-50 rounded-xl bg-neutral-900 px-5 py-3 text-xs sm:text-sm font-semibold text-[#ffea00] shadow-2xl transition-all border border-neutral-800 animate-in fade-in slide-in-from-bottom-2">
+        <div className="fixed bottom-5 left-4 right-4 sm:left-auto sm:right-5 z-50 rounded-xl bg-neutral-900 px-4 py-3 text-center sm:text-left text-xs sm:text-sm font-semibold text-[#ffea00] shadow-2xl transition-all border border-neutral-800 animate-in fade-in slide-in-from-bottom-2">
           {toastMessage}
         </div>
       )}
 
       {/* Header */}
-      <div className="flex flex-col gap-3 border-b border-neutral-100 pb-3 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-3 border-b border-neutral-100 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <div className="flex items-center justify-center sm:justify-start gap-2">
+          {/* <div className="flex items-center justify-center sm:justify-start gap-2">
             <span className="flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-xl bg-amber-50 text-amber-600">
               <LuPackage className="text-lg" />
             </span>
             <h1 className="text-2xl sm:text-3xl font-medium tracking-[-1px] text-neutral-900 text-center sm:text-left">
               Order History
             </h1>
-          </div>
-          <p className="mt-0.5 text-xs text-neutral-500 text-center sm:text-left">
+          </div> */}
+          {/* <p className="mt-0.5 text-xs text-neutral-500 text-center sm:text-left">
             Track and manage your past and current orders
-          </p>
+          </p> */}
         </div>
 
         {/* Search */}
@@ -510,47 +510,50 @@ export default function OrdersPage() {
                 className="overflow-hidden rounded-2xl border border-neutral-200/80 bg-white shadow-xs transition hover:border-neutral-300"
               >
                 {/* Responsive Order Header Bar */}
-                <div className="flex flex-col gap-2 border-b border-neutral-100 bg-[#f9f8f5] px-3.5 py-2.5 sm:flex-row sm:items-center sm:justify-between sm:px-5 sm:py-3">
-                  <div className="flex items-center justify-between gap-3 sm:justify-start sm:gap-6">
-                    <div className="flex items-center gap-3 text-xs">
-                      <div>
+                <div className="flex flex-col gap-2.5 border-b border-neutral-100 bg-[#f9f8f5] px-3.5 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-5">
+                  <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-6 min-w-0">
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="min-w-0">
                         <span className="text-[10px] font-bold uppercase tracking-wider text-neutral-400 block">Order</span>
-                        <span className="font-extrabold text-neutral-900">{order.id}</span>
+                        <span className="font-extrabold text-xs text-neutral-900 truncate block">{order.id}</span>
                       </div>
-                      <div className="h-6 w-px bg-neutral-200" />
-                      <div>
+
+                      {/* Status Badge on Mobile right corner */}
+                      <div className="sm:hidden shrink-0">
+                        <span
+                          className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold ${
+                            isDelivered
+                              ? "bg-emerald-100 text-emerald-800"
+                              : isInTransit
+                              ? "bg-blue-100 text-blue-800"
+                              : isCancelled
+                              ? "bg-rose-100 text-rose-800"
+                              : "bg-amber-100 text-amber-800"
+                          }`}
+                        >
+                          {isDelivered && <LuCircleCheck className="text-xs" />}
+                          {isInTransit && <LuTruck className="text-xs" />}
+                          {isCancelled && <LuCircleX className="text-xs" />}
+                          {!isDelivered && !isInTransit && !isCancelled && <LuClock className="text-xs" />}
+                          {order.status}
+                        </span>
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-2 gap-3 pt-1.5 border-t border-neutral-200/60 sm:border-t-0 sm:pt-0 sm:flex sm:items-center sm:gap-5 text-xs">
+                      <div className="hidden sm:block h-6 w-px bg-neutral-200" />
+                      <div className="min-w-0">
                         <span className="text-[10px] font-bold uppercase tracking-wider text-neutral-400 block">Date</span>
-                        <span className="font-medium text-neutral-700">{order.date}</span>
+                        <span className="font-medium text-neutral-700 truncate block">{order.date}</span>
                       </div>
-                      <div className="h-6 w-px bg-neutral-200" />
-                      <div>
+                      <div className="hidden sm:block h-6 w-px bg-neutral-200" />
+                      <div className="min-w-0 text-right sm:text-left">
                         <span className="text-[10px] font-bold uppercase tracking-wider text-neutral-400 block">Total</span>
-                        <div className="flex items-center font-bold text-neutral-900">
+                        <div className="flex items-center justify-end sm:justify-start font-bold text-neutral-900">
                           <TbCurrencyRupee className="text-[#4a5c3a]" />
                           <span>{order.total.toLocaleString("en-IN")}</span>
                         </div>
                       </div>
-                    </div>
-
-                    {/* Status Badge on Mobile right corner */}
-                    <div className="sm:hidden">
-                      <span
-                        className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold ${
-                          isDelivered
-                            ? "bg-emerald-100 text-emerald-800"
-                            : isInTransit
-                            ? "bg-blue-100 text-blue-800"
-                            : isCancelled
-                            ? "bg-rose-100 text-rose-800"
-                            : "bg-amber-100 text-amber-800"
-                        }`}
-                      >
-                        {isDelivered && <LuCircleCheck className="text-xs" />}
-                        {isInTransit && <LuTruck className="text-xs" />}
-                        {isCancelled && <LuCircleX className="text-xs" />}
-                        {!isDelivered && !isInTransit && !isCancelled && <LuClock className="text-xs" />}
-                        {order.status}
-                      </span>
                     </div>
                   </div>
 
@@ -644,7 +647,7 @@ export default function OrdersPage() {
                       {isCancelled && (order.cancelledDate ? `Cancelled on ${order.cancelledDate}` : "Order cancelled")}
                     </div>
 
-                    <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                    <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 w-full sm:w-auto">
                       {isDelivered && (
                         isOrderFullyReviewed(order) ? (
                           <button
@@ -655,7 +658,7 @@ export default function OrdersPage() {
                             title="You have already reviewed all items in this order"
                           >
                             <LuCircleCheck className="text-emerald-600 text-xs shrink-0" />
-                            <span>Review Product</span>
+                            <span>Review</span>
                           </button>
                         ) : (
                           <button

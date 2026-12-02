@@ -336,7 +336,7 @@ export default function Navbar() {
               className="flex items-center gap-2 group outline-none"
               aria-label="InkStone Home"
             >
-              <div className="relative w-8 h-8 sm:w-9 sm:h-9 shrink-0 overflow-hidden rounded-full bg-amber-50 border border-amber-200/60 flex items-center justify-center transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6">
+              <div className="relative w-8 h-8 sm:w-9 sm:h-9 shrink-0 overflow-hidden rounded-full bg-[#fff] border border-amber-200/60 flex items-center justify-center transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6">
                 <Image
                   src={inkstone}
                   alt="InkStone"

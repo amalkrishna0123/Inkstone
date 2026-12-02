@@ -156,7 +156,7 @@ const Enhanced = () => {
         ref={crystalSectionRef}
         className="relative w-full h-screen flex items-center justify-center text-center px-6 overflow-hidden"
       >
-        <CrystalScene containerRef={crystalSectionRef} />
+        {/* <CrystalScene containerRef={crystalSectionRef} /> */}
 
         <h2 className="relative z-10 pointer-events-none select-none text-[40px] leading-tight md:text-6xl tracking-[-3px]">
           Turn your memories into 

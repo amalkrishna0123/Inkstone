@@ -169,7 +169,7 @@ export default function ProductDetail() {
           {banners.length > 0 && (
             <div className="mb-12 relative overflow-hidden rounded-3xl bg-neutral-900 text-white shadow-xl">
               <div
-                className="relative h-48 sm:h-64 md:h-80 lg:h-96 w-full flex transition-transform duration-700 ease-out"
+                className="relative h-48 sm:h-64 md:h-80 lg:h- w-full flex transition-transform duration-700 ease-out"
                 style={{ transform: `translateX(-${activeBannerIndex * 100}%)` }}
               >
                 {banners.map((banner, index) => (
